@@ -46,3 +46,4 @@ raizes-do-nordeste-front/
 ## Tecnologias
 
 HTML, CSS e JavaScript puros, com dados mockados em `js/dados.js`.
+# raizes-do-nordeste-front
