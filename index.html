@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raízes do Nordeste – Pedidos</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sim">
+  Canal:
+  <select id="canal" data-a="canal">
+    <option value="app">App</option>
+    <option value="web">Web</option>
+    <option value="totem">Totem</option>
+  </select>
+</div>
+
+<header class="topo">
+  <h1>Raízes do Nordeste</h1>
+  <select id="unidade" data-a="unidade" aria-label="Unidade"></select>
+  <button id="btnPrivacidade" class="link">Privacidade</button>
+  <button id="btnConta" class="btn-escuro">Entrar</button>
+</header>
+
+<main>
+    <section id="telaCardapio">
+    <p class="promo">Cupom <b>RAIZES10</b> · cada R$ 1 pago vale 1 ponto</p>
+    <div id="categorias" class="chips"></div>
+    <div id="lista" class="grade"></div>
+  </section>
+
+    <section id="telaPagamento" hidden>
+    <h2>Pagamento</h2>
+    <div class="caixa" id="resumoPag"></div>
+
+    <label class="linha"><input type="radio" name="forma" value="Pix" checked> Pix</label>
+    <label class="linha"><input type="radio" name="forma" value="Cartão"> Cartão (tela do gateway)</label>
+
+    <label class="linha" id="linhaPontos"><input type="checkbox" id="usarPontos"> Usar meus pontos</label>
+
+    <div id="blocoCpf" hidden>
+      <label for="cpf">CPF na nota (opcional)</label>
+      <input id="cpf" inputmode="numeric" placeholder="000.000.000-00">
+      <small>Usamos só para emitir a nota. Não guardamos o CPF.</small>
+    </div>
+
+    <small>Os dados do cartão são tratados pelo serviço de pagamento. A Raízes não guarda.</small>
+
+        <label class="linha sim-linha"><input type="checkbox" id="simRecusa"> Simular pagamento recusado</label>
+
+    <p id="msgPag" class="erro" role="alert" aria-live="assertive"></p>
+    <button id="btnPagar" class="btn-principal" data-a="pagar">Pagar</button>
+    <button id="btnVoltarPag" class="btn-fantasma">Voltar para o cardápio</button>
+  </section>
+
+    <section id="telaProcessando" hidden>
+    <div class="girando"></div>
+    <h2>Aguardando pagamento…</h2>
+    <p>Estamos confirmando com o serviço de pagamento. Não feche esta tela.</p>
+  </section>
+
+    <section id="telaStatus" hidden>
+    <h2>Acompanhe seu pedido</h2>
+    <p class="codigo">Código de retirada <b id="codigoRet"></b></p>
+    <ol id="etapas" class="etapas" aria-live="polite"></ol>
+    <button id="btnRetirar" class="btn-fantasma" hidden>Atendente: confirmar retirada</button>
+    <button id="btnNovo" class="btn-principal" hidden>Fazer novo pedido</button>
+  </section>
+</main>
+
+<button id="barraSacola" class="barra" data-a="ver-sacola" hidden></button>
+
+<div id="modalSacola" class="fundo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Sua sacola">
+    <h2>Sua sacola</h2>
+    <div id="itensSacola"></div>
+    <div class="cupom">
+      <input id="cupom" placeholder="Código do cupom" aria-label="Cupom">
+      <button id="btnCupom" class="btn-escuro" data-a="aplicar-cupom">Aplicar</button>
+    </div>
+    <p id="msgCupom" class="erro" aria-live="polite"></p>
+    <div id="totais"></div>
+    <button id="btnIrPagar" class="btn-principal" data-a="ir-pagamento">Ir para pagamento</button>
+    <button class="btn-fantasma fechar">Continuar comprando</button>
+  </div>
+</div>
+
+<div id="modalCadastro" class="fundo" hidden>
+  <form class="modal" id="formCadastro" novalidate>
+    <h2>Criar conta</h2>
+    <label for="nome">Nome</label>
+    <input id="nome" autocomplete="name">
+    <small class="erro" id="erroNome"></small>
+
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="email">
+    <small class="erro" id="erroEmail" aria-live="polite"></small>
+
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="new-password">
+    <small class="erro" id="erroSenha" aria-live="polite"></small>
+
+    <div class="info">
+      <b>Como usamos seus dados</b>
+      Nome e e-mail servem para criar sua conta e acompanhar seus pedidos (execução de contrato).
+      Promoções só chegam se você marcar a opção abaixo.
+    </div>
+
+    <label class="linha"><input type="checkbox" id="aceite"> Aceito os Termos e a Política de Privacidade (obrigatório)</label>
+    <small class="erro" id="erroAceite" aria-live="polite"></small>
+    <label class="linha"><input type="checkbox" id="marketing"> Quero receber promoções (opcional)</label>
+
+    <button type="submit" class="btn-principal" data-a="criar-conta">Criar conta</button>
+    <button type="button" class="btn-fantasma fechar">Cancelar</button>
+  </form>
+</div>
+
+<div id="modalPrivacidade" class="fundo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Privacidade">
+    <h2>Privacidade</h2>
+    <p id="txtPriv"></p>
+    <label class="linha"><input type="checkbox" id="privMarketing"> Receber promoções</label>
+    <button id="btnBaixar" class="btn-escuro">Baixar meus dados (JSON)</button>
+    <button id="btnExcluir" class="btn-perigo">Excluir minha conta</button>
+    <small>Encarregado de dados (DPO): privacidade@raizes.example (e-mail fictício)</small>
+    <button class="btn-fantasma fechar">Fechar</button>
+  </div>
+</div>
+
+<div id="cookies" class="cookies">
+  Usamos cookies essenciais para o site funcionar. Os outros só com a sua escolha.
+  <div>
+    <button id="cookieEssenciais" class="btn-fantasma">Apenas essenciais</button>
+    <button id="cookieTodos" class="btn-fantasma">Aceitar todos</button>
+  </div>
+</div>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<script src="js/dados.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/calculos.js"></script>
+<script src="js/cardapio.js"></script>
+<script src="js/sacola.js"></script>
+<script src="js/telas.js"></script>
+<script src="js/pagamento.js"></script>
+<script src="js/cadastro.js"></script>
+<script src="js/privacidade.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
